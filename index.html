@@ -1,4 +1,5 @@
-
+<!DOCTYPE html>
+<html lang="en">
 <!-- ============================ -->
 <!--           HEAD               -->
 <!-- ============================ -->
@@ -8,18 +9,22 @@
         A New Journey Is About To Begin. 
     </title>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="Keywords" content="Jiahui Fan, 樊家辉, rendering, graphics, NJUST, PCALab">
     <meta name="Description" content="">
     <link rel="stylesheet" type="text/css" href="my_style.css">
+    <link rel="stylesheet" type="text/css" href="polish.css">
+    <script>try { if (localStorage.getItem('jf-theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {}</script>   <!-- dark mode, before the first paint -->
     <link rel="shortcut icon" href="common_resources/monkey.png">
     <script type="text/javascript" src="playsound.js"></script>
     <script type="text/javascript" src="jquery.min.js"></script>
     <script type="text/javascript" src="lang_text.js"></script>
     <script type="text/javascript" src="language.js"></script>
+    <script type="text/javascript" src="polish.js" defer></script>
     <audio id='hellothere' src='common_resources/hellothere.mp3'></audio>
 </head>
 
-<body style="background-color:#f3ffea;"> 
+<body style="background-color:#dff9cc;"> 
     
     <div>
         <!-- <h1 class='lang' key='name'></h1> -->
@@ -59,7 +64,7 @@
                 Postdoctoral Researcher <br>
                 Dr.-Ing<br><br>
                 
-                Computer graphics / 3D vision <br><br>
+                Graphics / Rendering + AI / 3D Vision <br><br>
 
                 Visual Computing & AI Lab, <br>
                 School of Computation, Information and Technology (CIT), <br>
@@ -134,7 +139,7 @@
 
     As a young <i>Padawan</i> in Graphics, I started my journey in realistic rendering since my first year of Ph.D in 2020, when I received my Bachelor's at NJUST in the same year.
 
-    My research is centered on the intersection between AI and graphics, including neural appearance modeling and inverse rendering. I typically study the efficient representation and acquisition of complex materials, as well as the reconstruction and generation of 3D assets. 
+    My research is centered on using AI to boost rendering and vision applications, including neural appearance modeling and inverse rendering, such as the representation for rendering, reconstruction and generation of complex appearance, and the interesting integration for AI in current rendering pipelines.
     <br/>
     <br/>
     Apart from my research, I'm also deeply interested in modern dramas and movies (acting, screenwriting and directing), music theory, Formula 1 racing, TRPGs (scriptwriting and hosting), video games, learning foreign languages, and of course, making new friends!
@@ -164,11 +169,11 @@
         </li>
 
         <li>
-            Material and object acquisition and reconstruction </p>
+            Material and object acquisition, reconstruction, and generation  </p>
         </li>
         
         <li>
-            Interactive world from large model priors </p>
+            Rendering / inverse rendering with large model priors. </p>
         </li>
     </ul>
 </div> 
@@ -185,7 +190,7 @@
 <h2> Where have I been? </h2>
 
 <div>
-    <ul>
+    <ul class="timeline">
         <li>
             Postdoctoral Researcher, Technical University of Munich (Garching) (2026 - Now) </p>
         </li>
@@ -199,7 +204,7 @@
         </li>
 
         <li>
-            Research Intern, Disney Research Studios, Zurich (2023 Summer) </p>
+            Research Intern, Disney Research | Studio (Zurich) (2023 Summer) </p>
         </li>
         
         <li>
@@ -221,7 +226,7 @@
 <h2> Honors and Rewards </h2>
 
 <div>
-    <ul>
+    <ul class="honors">
         <li>
             CSIG 2025 Outstanding Presentation Award </p>
         </li>
@@ -352,4 +357,5 @@
 
 <br/>
 <br/>
-</body> 
+</body>
+</html>
