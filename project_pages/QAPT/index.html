@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="google-site-verification"
@@ -9,11 +9,11 @@
     <meta name="Keywords"
       content="QAPT, Question-Aware, path tracing, vision-language model, question aware, VLM, PT, Jiahui Fan, 樊家辉, rendering, graphics, NJUST, PCALab, Matthias Niessner, Niessner Lab, TUM, Visual Computing & AI Lab">
     <meta name="description"
-      content="Official webpage of QAPT: Question-Aware Path Tracing for Vision-Lanugage Models">
+      content="Official webpage of QAPT: Question-Aware Path Tracing for Vision-Language Models">
     <meta property="og:title"
-      content="QAPT: Question-Aware Path Tracing for Vision-Lanugage Models" />
+      content="QAPT: Question-Aware Path Tracing for Vision-Language Models" />
     <meta property="og:description"
-      content="Official webpage of QAPT: Question-Aware Path Tracing for Vision-Lanugage Models" />
+      content="Official webpage of QAPT: Question-Aware Path Tracing for Vision-Language Models" />
     <meta property="og:url"
       content="https://whois-jiahui.fun/project_pages/QAPT" />
     <!-- Path to banner image, should be in the path listed below. Optimal dimenssions are 1200X630-->
@@ -22,21 +22,23 @@
     <meta property="og:image:height" content="510" />
 
     <meta name="twitter:title"
-      content="QAPT: Question-Aware Path Tracing for Vision-Lanugage Models">
+      content="QAPT: Question-Aware Path Tracing for Vision-Language Models">
     <meta name="twitter:description"
-      content="Official webpage of QAPT: Question-Aware Path Tracing for Vision-Lanugage Models">
+      content="Official webpage of QAPT: Question-Aware Path Tracing for Vision-Language Models">
     <!-- Path to banner image, should be in the path listed below. Optimal dimenssions are 1200X600-->
     <meta name="twitter:image" content="teaser.png">
     <meta name="twitter:card"
-      content="Official webpage of QAPT: Question-Aware Path Tracing for Vision-Lanugage Models">
+      content="Official webpage of QAPT: Question-Aware Path Tracing for Vision-Language Models">
     <!-- Keywords for your paper to be indexed by-->
     <meta name="keywords"
       content="QAPT, Question-Aware, path tracing, vision-language model, question aware, VLM, PT, Jiahui Fan, 樊家辉, rendering, graphics, NJUST, PCALab, Matthias Niessner, Niessner Lab, TUM, Visual Computing & AI Lab">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>QAPT: Question-Aware Path Tracing for Vision-Lanugage Models</title>
+    <title>QAPT: Question-Aware Path Tracing for Vision-Language Models</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-      href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+      href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Noto+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap"
       rel="stylesheet">
 
     <link rel="shortcut icon" href>
@@ -47,6 +49,7 @@
     <link rel="stylesheet"
       href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
     <link rel="stylesheet" href="static/css/index.css">
+    <link rel="stylesheet" href="static/css/qapt.css">
 
     <script
       src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
@@ -55,339 +58,903 @@
     <script src="static/js/bulma-carousel.min.js"></script>
     <script src="static/js/bulma-slider.min.js"></script>
     <script src="static/js/index.js"></script>
+    <script defer src="static/js/qapt.js"></script>
   </head>
   <body>
 
-    <section class="hero is-light">
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <nav class="page-nav" aria-label="Page sections">
+      <a href="#overview">Overview</a><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#demo">Demo</a><a href="#dataset">Dataset</a><a href="#results">Results</a><a href="#applications">Applications</a><a href="#BibTeX">BibTeX</a>
+    </nav>
+
+    <section class="hero is-dark qapt-hero" id="top">
+      <canvas class="denoise-field" aria-hidden="true"></canvas>
+      <span class="sample-hint" style="text-align:right" aria-hidden="true"><sup>*</sup>Samples go where it needs (following your cursor)<br> like QAPT follows the question relevances</span>
       <div class="hero-body">
         <div class="container is-max-desktop">
           <div class="columns is-centered">
             <div class="column has-text-centered">
-              <h1 class="title is-1 publication-title">QAPT: Question-Aware Path
-                Tracing for Vision-Lanugage Models</h1>
+              <h1 class="title is-1 publication-title"><span class="brand">QAPT</span>: Question-Aware Path
+                Tracing for Vision-Language Models</h1>
               <div class="is-size-4 publication-authors">
                 <!-- Paper authors -->
                 <span class="author-block">
-                  <a href="https://whois-jiahui.fun" target="_blank">Jiahui
-                    Fan</a><sup>1</sup> and </span>
+                  <a href="https://whois-jiahui.fun" target="_blank">Jiahui Fan</a><sup>1</sup> and </span>
                 <span class="author-block">
-                  <a
-                    href="https://niessnerlab.org/members/matthias_niessner/profile.html"
+                  <a href="https://niessnerlab.org/members/matthias_niessner/profile.html"
                     target="_blank">Matthias Nießner</a><sup>1</sup><sup></sup>
-                </div>
+              </div>
 
-                <div class="is-size-5 publication-authors">
-                  <span class="author-block">
-                    <sup>1</sup> Technical University of Munich
-                    <br>
-                    <!-- CVPR 2027 -->
+              <div class="is-size-5 publication-authors">
+                <span class="author-block">
+                  <sup>1</sup> Technical University of Munich
+                  <br>
+                  <!-- CVPR 2027 -->
+                </span>
+                <!-- <span class="eql-cntrb"><small><br><sup>*</sup>Corresponding authors</small></span> -->
+              </div>
+
+              <div class="column has-text-centered">
+                <div class="publication-links">
+                  <!-- local PDF link -->
+                  <span class="link-block">
+                    <a href="QAPT.pdf" target="_blank"
+                      class="external-link button is-normal is-rounded is-dark">
+                      <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                      <span>Paper</span>
+                    </a>
                   </span>
-                  <!-- <span class="eql-cntrb"><small><br><sup>*</sup>Corresponding authors</small></span> -->
+
+                  <!-- ArXiv abstract Link -->
+                  <span class="link-block">
+                    <a href="" target="_blank"
+                      class="external-link button is-normal is-rounded is-dark">
+                      <span class="icon"><i class="ai ai-arxiv"></i></span>
+                      <span>arXiv</span>
+                    </a>
+                  </span>
+
+                  <!-- Youtube Link -->
+                  <span class="link-block">
+                    <a href="" target="_blank"
+                      class="external-link button is-normal is-rounded is-dark">
+                      <span class="icon">
+                        <svg class="svg-inline--fa fa-youtube fa-w-18" aria-hidden="true"
+                          focusable="false" data-prefix="fab" data-icon="youtube" role="img"
+                          xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" data-fa-i2svg="">
+                          <path fill="currentColor"
+                            d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z">
+                          </path>
+                        </svg>
+                      </span>
+                      <span>Video</span>
+                    </a>
+                  </span>
+
+                  <!-- Github link -->
+                  <span class="link-block">
+                    <a href="" target="_blank"
+                      class="external-link button is-normal is-rounded is-dark">
+                      <span class="icon"><i class="fab fa-github"></i></span>
+                      <span>Code</span>
+                    </a>
+                  </span>
                 </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-                
-                <div class="column has-text-centered">
-                      <div class="publication-links">
-                        <!-- local PDF link -->
-                        <span class="link-block">
-                          <a href="QAPT.pdf" target="_blank"
-                            class="external-link button is-normal is-rounded is-dark">
-                            <span class="icon">
-                              <i class="fas fa-file-pdf"></i>
-                            </span>
-                            <span>Paper</span>
-                          </a>
-                        </span>
-                        
-                        <!-- ArXiv abstract Link -->
-                        <span class="link-block">
-                            <a href="" target="_blank"
-                            class="external-link button is-normal is-rounded is-dark">
-                            <span class="icon">
-                              <i class="ai ai-arxiv"></i>
-                            </span>
-                            <span>arXiv</span>
-                          </a>
-                        </span>
-                        
-                        <!-- Youtube Link -->
-                        <span class="link-block">
-                            <a href="" target="_blank"
-                            class="external-link button is-normal is-rounded is-dark">
-                            <span class="icon">
-                                <svg class="svg-inline--fa fa-youtube fa-w-18" aria-hidden="true"
-                                    focusable="false" data-prefix="fab" data-icon="youtube" role="img"
-                                    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"
-                                    data-fa-i2svg="">
-                                    <path fill="currentColor"
-                                        d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z">
-                                    </path>
-                                </svg>
-                            </span> 
-                            <span>Video</span>
-                          </a>
-                        </span>
+    <!-- Teaser video-->
+    <section class="hero teaser" id="overview">
+      <div class="container is-max-desktop">
+        <div class="hero-body">
+          <div class="media-frame reveal">
+            <video id="teaser-video" src="teaser.mp4" data-rate="1.5"
+              autoplay muted loop playsinline disablepictureinpicture
+              oncontextmenu="return false;"
+              style="width: 100%; height: auto; display: block; pointer-events: none;"></video>
+          </div>
+          <h2 class="subtitle has-text-justified">
+            <br>
+            We propose QAPT, a novel path tracing (PT) pipeline that reads the questions first, then allocates samples to optimise for the
+            downstream vision-language model (VLM)’s accuracy, instead of the satisfaction of human eyes.
+          </h2>
+          <!-- Key numbers (Table 1 of the paper) -->
+          <div class="stat-row" style="--cols:3; --cols-phone:3">
+            <div class="stat reveal"><span class="stat-num" data-count="0.8">0.8</span><span class="stat-unit">spp</span>
+              <p>samples per pixel per frame, on average</p></div>
+            <!-- <div class="stat reveal" style="--d:.08s"><span class="stat-num" data-count="84.0">84.0</span><span class="stat-unit">%</span>
+              <p>VQA accuracy; the 512-spp reference reaches 86.4%</p></div> -->
+            <div class="stat reveal" style="--d:.16s"><span class="stat-num" data-count="98">98</span><span class="stat-unit">ms</span>
+              <p>to render and answer, ∼10 fps on an RTX 4090</p></div>
+            <div class="stat reveal" style="--d:.24s"><span class="stat-num" data-count="45">45</span><span class="stat-unit">tokens</span>
+              <p>visual tokens per frame, down from 660</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- End teaser video -->
 
-                        <!-- Github link -->
-                        <span class="link-block">
-                          <a href=""
-                            target="_blank"
-                            class="external-link button is-normal is-rounded is-dark">
-                            <span class="icon">
-                              <i class="fab fa-github"></i>
-                            </span>
-                            <span>Code</span>
-                          </a>
-                        </span>
+    <!-- Comp video-->
+    <section class="hero teaser is-light" id="comparison">
+      <div class="container is-max-desktop">
+        <div class="hero-body">
+          <div class="media-frame reveal">
+            <video id="comp-video" src="comp.mp4" data-rate="0.5"
+              autoplay muted loop playsinline disablepictureinpicture
+              oncontextmenu="return false;"
+              style="width: 100%; height: auto; display: block; pointer-events: none;"></video>
+          </div>
+          <h2 class="subtitle has-text-justified">
+            <br>
+            QAPT can intelligently decide the rendering regions and components from the question, and decide a different sampling budget for different cases.
+            It naturally allows for saving significant computations in VLM inference by skipping irrelevant parts.
+            As a result, QAPT achieves shorter end-to-end time with VLM in the loop, and brings higher VQA accuracy.
+          </h2>
+        </div>
+      </div>
+    </section>
+    <!-- End Comp video -->
 
-                      </div>
+    <!-- Main curve -->
+    <section class="hero teaser" id="curves">
+      <div class="container is-max-desktop" style="text-align: center;">
+        <div class="hero-body">
+          <h2 class="is-size-6">
+            We compare against four groups of methods that can enable PT (or close-fidelity renderings) in VLM loops: rendering accelerations, image-space foveations, VLM accelerations, and uniform PT baseline.
+          </h2>
+          <!-- Legend chips are filled in by qapt.js; hovering one highlights that group in both charts -->
+          <div class="chips mt-4" data-group-chips="curves"></div>
+          <div class="columns mt-4">
+            <!-- Left sub-figure: accuracy vs. samples (interactive copy of curve1.png) -->
+            <div class="column">
+              <div class="chart reveal" data-chart="acc" style="max-width: 370px;">
+                <img src="curve1.png" alt="VQA accuracy against average samples per pixel for QAPT and rendering baselines" style="width: 92%;" loading="lazy">
+              </div>
+              <h3 class="subtitle has-text-justified">
+                <br>
+                Compared to rendering acceleration methods, instead of balancing between rendering speed and visual fidelity, we optimise for VLM understanding by offering spatially incomplete renderings with emphasised evidence, achieving both efficiency and VQA accuracy.
+              </h3>
+            </div>
+            <!-- Right sub-figure: end-to-end time cost (render + VLM) (interactive copy of curve2.png) -->
+            <div class="column">
+              <div class="chart reveal" data-chart="time" style="max-width: 400px;">
+                <img src="curve2.png" alt="End-to-end render plus VLM time per question for QAPT and all baseline groups" style="width: 100%;" loading="lazy">
+              </div>
+              <h3 class="subtitle has-text-justified">
+                <br>
+                In the right sub-figure, we visualise the end-to-end time cost (render + VLM) for different methods when their VQA accuracy reaches a close level.
+                Please refer to our paper for the full quantitatives.
+              </h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- End Main curve -->
+
+    <!-- Paper abstract -->
+    <section class="section hero is-light" id="abstract">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-four-fifths">
+            <h2 class="title is-3 sec-title">Abstract</h2>
+            <div class="content has-text-justified reveal">
+              <p>
+                Vision-language models (VLMs) are widely applied and
+                evaluated on rendered images inside embodied-AI or agentic
+                loops, where they serve as a reward or critic model. Recently,
+                physically based path tracing (PT) is increasingly
+                adopted in such pipelines for higher-fidelity rendering, but
+                at considerable sampling cost, especially for difficult light
+                transports. We observe that <mark class="hl">a visually satisfying full rendering
+                is not always necessary for a VLM to answer the
+                question</mark>, and not all pixels and samples contribute equally
+                to the answer accuracy.
+              </p>
+              <p>
+                We propose QAPT, a question-aware
+                PT pipeline that <mark class="hl">allocates samples with emphasis
+                on the regions and path components that are most relevant
+                to the question</mark>. We first introduce a relevance module
+                that predicts the significance of each pixel and path component
+                to the question, and a budget module that predicts
+                the sampling budget. We allocate the samples according
+                to the question relevance. After that, our renderings allow
+                for a fine-tuned sample-aware VLM that ignores regions
+                without useful samples to answer the question more
+                efficiently and accurately.
+              </p>
+              <p>
+                In evaluations on our controlled
+                synthetic VQA dataset, QAPT achieves higher VLM accuracy
+                than rendering and VLM acceleration baselines, using
+                <mark class="hl">only 0.8 samples per pixel per frame</mark> on average. QAPT enables
+                PT with VLM in the loop at an interactive frame rate
+                (<mark class="hl">∼10 frames per second</mark>) on an NVIDIA RTX 4090 GPU,
+                with ∼+20/54 p.p. success rates and <mark class="hl">∼1.6–2.8× end-to-end
+                speedup</mark>, compared to other rendering baselines in two
+                agentic scenarios.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- End paper abstract -->
+
+    <!-- Method -->
+    <section class="section hero" id="method">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered has-text-centered">
+          <div class="column">
+            <h2 class="title is-3 sec-title">Method</h2>
+            <!-- <p class="lead">QAPT reads the question before rendering and optimises for the downstream VLM’s needs.</p> -->
+            <!-- Pipeline figure: the vector figure of the paper, inlined. Its three modules are groups (data-part);
+                 pointing at one, or at a step below, fades the others (qapt.js sets data-spot, qapt.css fades). -->
+            <figure class="fig reveal" id="pipeline">
+              <svg class="pipe" viewBox="0 0 313.04 83.07" role="img" aria-label="The pipeline of QAPT: relevance module, budget module, path tracer and sample-aware VLM" font-family="'Times New Roman',Times,'Liberation Serif',serif">
+               <defs>
+                <marker id="pl-arrow-447821" orient="auto" overflow="visible"><path d="M2.885 0-1.44 2.5v-5z" fill="#447821" stroke="#447821" stroke-width=".667"/></marker>
+                <marker id="pl-arrow-4d4d4d" orient="auto" overflow="visible"><path d="M2.885 0-1.44 2.5v-5z" fill="#4d4d4d" stroke="#4d4d4d" stroke-width=".667"/></marker>
+                <marker id="pl-arrow-666666" orient="auto" overflow="visible"><path d="M2.885 0-1.44 2.5v-5z" fill="#666666" stroke="#666666" stroke-width=".667"/></marker>
+               </defs>
+               <!-- Relevance module -->
+               <g class="part" data-part="u">
+                <path class="hit" d="M0 0L133.83 0L133.83 83.07L0 83.07Z" fill="none" pointer-events="all"/>
+                <g class="rest" transform="translate(-19.127 -140.445)" pointer-events="none">
+                 <rect x="111.671" y="142.745" width="39.427" height="78.367" rx="3.692" fill="#fafcf2" stroke="#447821" stroke-width=".5"/>
+                 <image href="static/images/qapt/pipeline/rel_transmission.webp" x="116.94" y="188.38" width="27.991" height="20.993" preserveAspectRatio="none"/>
+                 <image href="static/images/qapt/pipeline/rel_glossy.webp" x="117.018" y="167.076" width="27.835" height="20.876" preserveAspectRatio="none"/>
+                 <image href="static/images/qapt/pipeline/rel_diffuse.webp" x="116.96" y="145.713" width="27.913" height="20.934" preserveAspectRatio="none"/>
+                 <rect x="19.427" y="144.514" width="33.394" height="8.343" rx="1.891" fill="#ececec" stroke="#666666" stroke-width=".6"/>
+                 <text fill="#666666" font-size="4.749" font-style="italic" font-weight="bold" text-anchor="middle" xml:space="preserve"><tspan x="35.854" y="149.861">Question</tspan></text>
+                 <text font-size="4.271" font-style="italic" text-anchor="middle" xml:space="preserve"><tspan x="131.065" y="213.949">Relevant region </tspan><tspan x="131.065" y="218.221">and components</tspan></text>
+                 <path d="m31.488,156.071v5.756" fill="none" marker-end="url(#pl-arrow-666666)" stroke="#666666" stroke-width=".5"/>
+                 <path d="m88.285,178.639v9.07" fill="none" marker-end="url(#pl-arrow-666666)" stroke="#666666" stroke-dasharray=".7 .7" stroke-width=".7"/>
+                 <text transform="scale(.988977 1.011146)" fill="#666666" font-size="3.846" font-weight="bold" xml:space="preserve"><tspan x="42.797" y="165.568">Open-vocab</tspan><tspan x="42.797" y="170.2">Detector</tspan></text>
+                 <image href="static/images/qapt/pipeline/gbuffer_1.webp" x="27.623" y="204.725" width="17.954" height="13.591" preserveAspectRatio="none"/>
+                 <text fill="#447821" font-size="4.576" font-weight="bold" text-anchor="middle" xml:space="preserve"><tspan x="95.25" y="150.57">Text Encoder</tspan></text>
+                 <text font-size="4.041" font-style="italic" text-anchor="middle" xml:space="preserve"><tspan x="55.602" y="211.811">Low-reso </tspan><tspan x="55.602" y="215.854">G-Buffers</tspan></text>
+                 <path d="m75.635,156.885v5.863" fill="none" marker-end="url(#pl-arrow-666666)" stroke="#666666" stroke-width=".5"/>
+                 <g stroke="#447821" stroke-width=".6">
+                  <rect x="70.961" y="166.104" width="3.548" height="3.292" fill="#64b030"/><rect x="74.586" y="166.104" width="3.548" height="3.292" fill="#a4eb74"/><rect x="78.21" y="166.104" width="3.548" height="3.292" fill="#6fc436"/><rect x="81.835" y="166.104" width="3.548" height="3.292" fill="#4f8d27"/><rect x="85.408" y="166.104" width="3.548" height="3.292" fill="#67b732"/><rect x="88.982" y="166.104" width="3.548" height="3.292" fill="#e2f4d6"/>
+                 </g>
+                 <path d="M54.368,148.229H66.835" fill="none" marker-end="url(#pl-arrow-666666)" stroke="#666666" stroke-width=".7"/>
+                 <path d="m75.551,178.639v9.07" fill="none" marker-end="url(#pl-arrow-666666)" stroke="#666666" stroke-dasharray=".7 .7" stroke-width=".7"/>
+                 <path d="M99.833,201.655H106.238" fill="none" marker-end="url(#pl-arrow-666666)" stroke="#666666" stroke-width=".7"/>
+                 <text font-size="4.133" font-style="italic" text-anchor="middle" xml:space="preserve"><tspan x="91.043" y="161.009">Layer features</tspan></text>
+                 <image href="static/images/qapt/pipeline/gbuffer_2.webp" x="24.395" y="206.817" width="18.095" height="13.565" preserveAspectRatio="none"/>
+                 <image href="static/images/qapt/pipeline/gbuffer_3.webp" x="21.521" y="208.909" width="17.971" height="13.473" preserveAspectRatio="none"/>
+                 <path d="m82.123,171.6v6.744" fill="none" marker-end="url(#pl-arrow-666666)" stroke="#666666" stroke-dasharray=".7 .7" stroke-width=".7"/>
+                 <rect x="63.718" y="177.15" width="37.037" height="5.667" rx=".985" fill="#f3f2fc" stroke="#4c4da8" stroke-width=".6"/>
+                 <text transform="scale(1.003169 .996841)" fill="#4f4ca8" font-size="3.779" font-style="italic" font-weight="bold" text-anchor="middle" xml:space="preserve"><tspan x="82.461" y="181.781">FiLM &amp; Cross Attn.</tspan></text>
+                 <text transform="scale(.999491 1.000509)" fill="#00ffff" font-size="4.792" text-anchor="middle" xml:space="preserve"><tspan x="83.32" y="144.795">❄️</tspan></text>
+                 <image href="static/images/qapt/pipeline/detection.webp" x="23.168" y="184.343" width="22.415" height="16.811" preserveAspectRatio="none"/>
+                 <rect x="25.508" y="193.015" width="4.163" height="6.22" fill="#ffeeaa"/>
+                 <rect x="38.752" y="192.163" width="3.367" height="5.031" fill="#ffeeaa"/>
+                 <path d="m31.488,176.973v4.412" fill="none" marker-end="url(#pl-arrow-666666)" stroke="#666666" stroke-width=".5"/>
+                 <text font-size="4.041" font-style="italic" xml:space="preserve"><tspan x="47.107" y="191.359">Detection </tspan><tspan x="47.107" y="195.401">boxes</tspan></text>
+                 <path d="M47.978,201.56H62.967" fill="none" marker-end="url(#pl-arrow-666666)" stroke="#666666" stroke-width=".7"/>
+                 <text fill="#ffffff" font-size="2.851" font-style="italic" text-anchor="middle" xml:space="preserve"><tspan x="121.863" y="148.555">Diffuse</tspan></text>
+                 <text fill="#ffffff" font-size="2.851" font-style="italic" text-anchor="middle" xml:space="preserve"><tspan x="121.685" y="169.666">Glossy</tspan></text>
+                 <text fill="#ffffff" font-size="2.851" font-style="italic" text-anchor="middle" xml:space="preserve"><tspan x="125.003" y="190.865">Transmission</tspan></text>
+                 <path d="m70.911,147.128h3.096l3.67-6.251h-3.096z" fill="#b4d6ad"/><path d="m74.007,147.128v10.819l3.67-6.251v-10.819z" fill="#dbffd7"/><path d="m70.911,147.128h3.096v10.819H70.911Z" fill="#9abf86"/>
+                 <path d="m74.702,148.098h2.322l2.752-4.688h-2.322z" fill="#b4d6ad"/><path d="m77.025,148.098v8.114l2.752-4.688v-8.114z" fill="#dbffd7"/><path d="m74.702,148.098h2.322v8.114h-2.322z" fill="#9abf86"/>
+                 <path d="m78.101,149.552h1.543l1.828-3.114h-1.543z" fill="#b4d6ad"/><path d="m79.644,149.552v5.39l1.828-3.114v-5.39z" fill="#dbffd7"/><path d="m78.101,149.552h1.543v5.39h-1.543z" fill="#9abf86"/>
+                 <path d="M22.565,168.297H24.695L27.219,163.393H25.09Z" fill="#c1c1c1"/><path d="m24.695,168.297 0,8.488 2.524-4.904 0-8.488z" fill="#ebebeb"/><path d="m22.565,168.297h2.13l0,8.488h-2.13z" fill="#a3a3a3"/>
+                 <path d="m25.047,168.889h1.597l1.893-3.678H26.94Z" fill="#c1c1c1"/><path d="m26.644,168.889v6.366l1.893-3.678 0-6.366z" fill="#ebebeb"/><path d="m25.047,168.889h1.597v6.366h-1.597z" fill="#a3a3a3"/>
+                 <path d="m26.978,169.364h1.198l1.42-2.759h-1.198z" fill="#c1c1c1"/><path d="m28.176,169.364v4.775l1.42-2.759v-4.775z" fill="#ebebeb"/><path d="m26.978,169.364h1.198v4.775h-1.198z" fill="#a3a3a3"/>
+                 <path d="m28.693,170.117h1.891l.579-1.185h-1.891z" fill="#c1c1c1"/><path d="m30.584,170.117v1.885l.579-1.185v-1.885z" fill="#ebebeb"/><path d="m28.693,170.117h1.891v1.885h-1.891z" fill="#a3a3a3"/>
+                 <path d="m30.887,169.4h1.182l1.401-2.722h-1.182z" fill="#c1c1c1"/><path d="m32.07,169.4v4.712l1.401-2.722v-4.712z" fill="#ebebeb"/><path d="m30.887,169.4h1.182v4.712H30.887Z" fill="#a3a3a3"/>
+                 <path d="m32.507,168.88h1.665l1.974-3.678h-1.665z" fill="#c1c1c1"/><path d="m34.173,168.88v6.366l1.974-3.678 0-6.366z" fill="#ebebeb"/><path d="m32.507,168.88h1.665v6.366h-1.665z" fill="#a3a3a3"/>
+                 <path d="m34.42,168.318h2.121l2.514-4.893h-2.121z" fill="#c1c1c1"/><path d="m36.541,168.318 0,8.468 2.514-4.893v-8.468z" fill="#ebebeb"/><path d="m34.42,168.318h2.121l0,8.468h-2.121z" fill="#a3a3a3"/>
+                 <text transform="scale(.999491 1.000509)" fill="#00ffff" font-size="4.792" text-anchor="middle" xml:space="preserve"><tspan x="38.287" y="165.632">❄️</tspan></text>
+                </g>
+                <g class="mod" transform="translate(-19.127 -140.445)" pointer-events="none">
+                 <path d="m66.945,200.364h4.129l4.893-8.335h-4.129z" fill="#adadd6"/><path d="m71.074,200.364v14.426l4.893-8.335v-14.426z" fill="#d7d7ff"/><path d="m66.945,200.364h4.129v14.426h-4.129z" fill="#8686bf"/>
+                 <path d="m71.754,201.369h3.096l3.67-6.251h-3.096z" fill="#adadd6"/><path d="m74.851,201.369v10.819l3.67-6.251v-10.819z" fill="#d7d7ff"/><path d="m71.754,201.369h3.096v10.819h-3.096z" fill="#8686bf"/>
+                 <path d="m75.499,202.177h2.322l2.752-4.688h-2.322z" fill="#adadd6"/><path d="m77.821,202.177v8.114l2.752-4.688v-8.114z" fill="#d7d7ff"/><path d="m75.499,202.177h2.322v8.114h-2.322z" fill="#8686bf"/>
+                 <path d="m78.823,203.457h3.665l1.123-2.014h-3.665z" fill="#adadd6"/><path d="m82.488,203.457v3.203l1.123-2.014v-3.203z" fill="#d7d7ff"/><path d="m78.823,203.457h3.665v3.203h-3.665z" fill="#8686bf"/>
+                 <path d="m83.077,202.238h2.292l2.716-4.626h-2.292z" fill="#adadd6"/><path d="m85.368,202.238v8.007l2.716-4.626v-8.007z" fill="#d7d7ff"/><path d="m83.077,202.238h2.292v8.007h-2.292z" fill="#8686bf"/>
+                 <path d="m86.217,201.355h3.228l3.826-6.251h-3.228z" fill="#adadd6"/><path d="m89.445,201.355v10.82l3.826-6.251V195.103Z" fill="#d7d7ff"/><path d="m86.217,201.355h3.228v10.82h-3.228z" fill="#8686bf"/>
+                 <path d="m89.925,200.4h4.111l4.872-8.315H94.798Z" fill="#adadd6"/><path d="m94.036,200.4v14.391l4.872-8.315v-14.391z" fill="#d7d7ff"/><path d="m89.925,200.4h4.111v14.391h-4.111z" fill="#8686bf"/>
+                 <text fill="#544ca8" font-size="4.392" font-weight="bold" text-anchor="middle" xml:space="preserve"><tspan x="82.209" y="218.272">Relevance </tspan><tspan x="82.209" y="222.749">Module <tspan font-family="Cambria,'Times New Roman',Times,'Liberation Serif',serif" font-style="italic" font-weight="normal">U</tspan></tspan></text>
+                 <text transform="scale(.99723 1.002778)" fill="#ff6600" font-size="5.011" text-anchor="middle" xml:space="preserve"><tspan x="99.548" y="194.249">🔥</tspan></text>
+                </g>
+               </g>
+               <!-- Budget module and path tracer -->
+               <g class="part" data-part="d">
+                <path class="hit" d="M133.83 0L224.45 0L224.45 49.84L266.09 49.84L266.09 83.07L133.83 83.07Z" fill="none" pointer-events="all"/>
+                <g class="rest" transform="translate(-19.127 -140.445)" pointer-events="none">
+                 <path d="m152.252,213.863h6.026 34.643 2.232 10.797" fill="#d40000" fill-opacity=".422" marker-end="url(#pl-arrow-666666)" stroke="#666666" stroke-width=".7"/>
+                 <rect x="156.89" y="185.699" width="39.428" height="23.87" rx="2.387" fill="#f1f4f8" stroke="#86a3bf" stroke-width=".7"/>
+                 <rect x="204.506" y="142.745" width="36.381" height="57.334" rx="3.692" fill="#fafcf2" stroke="#447821" stroke-width=".5"/>
+                 <text font-size="3.943" font-style="italic" text-anchor="middle" xml:space="preserve"><tspan x="266.591" y="218.326">Adaptively sampled</tspan><tspan x="266.591" y="222.664">rendering</tspan></text>
+                 <image href="static/images/qapt/pipeline/rendering.webp" x="252.063" y="192.35" width="28.857" height="21.651" preserveAspectRatio="none"/>
+                 <path d="m222.763,201.259v4.905" fill="none" marker-end="url(#pl-arrow-666666)" stroke="#666666" stroke-width=".5"/>
+                 <text font-size="3.891" font-style="italic" text-anchor="middle" xml:space="preserve"><tspan x="187.424" y="194.447">Sparse </tspan><tspan x="187.424" y="198.339">probe</tspan><tspan x="187.424" y="202.231">samples</tspan></text>
+                 <path d="m161.52,185.311 .051-7.921-7.308-.04v-6.842l3.782,.022" fill="none" marker-end="url(#pl-arrow-666666)" stroke="#666666" stroke-width=".7"/>
+                 <text font-size="3.952" font-style="italic" text-anchor="middle" xml:space="preserve"><tspan x="222.415" y="169.778">Sample budgets</tspan></text>
+                 <rect x="210.748" y="210.144" width="26.338" height="6.496" rx=".985" fill="#ececec" stroke="#666666" stroke-width=".6"/>
+                 <text fill="#666666" font-size="4.319" font-style="italic" font-weight="bold" text-anchor="middle" xml:space="preserve"><tspan x="223.84" y="214.711">Path tracer</tspan></text>
+                 <path d="m197.499,159.517h3.373" fill="none" marker-end="url(#pl-arrow-666666)" stroke="#666666" stroke-width=".7"/>
+                 <image href="static/images/qapt/pipeline/budgets.webp" x="208.38" y="144.707" width="28.327" height="21.245" preserveAspectRatio="none"/>
+                 <path d="M151.268,163.155H159.012" fill="none" marker-end="url(#pl-arrow-666666)" stroke="#666666" stroke-width=".7"/>
+                 <image href="static/images/qapt/pipeline/path_lengths.webp" x="208.499" y="172.449" width="28.024" height="21.018" preserveAspectRatio="none"/>
+                 <text font-size="3.952" font-style="italic" text-anchor="middle" xml:space="preserve"><tspan x="222.415" y="197.338">Path lengths</tspan></text>
+                 <circle cx="138.526" cy="201.218" r="4.497" fill="none" stroke="#86a3bf" stroke-dasharray=".3 .3" stroke-width=".3"/>
+                 <path d="m136.601,197.174 21.469-11.082" fill="none" stroke="#86a3bf" stroke-dasharray=".5 .5" stroke-width=".5"/>
+                 <path d="m137.728,205.642 21.324,3.937" fill="none" stroke="#86a3bf" stroke-dasharray=".5 .5" stroke-width=".5"/>
+                 <image href="static/images/qapt/pipeline/probes.webp" x="160.269" y="188.135" width="18.241" height="18.167" preserveAspectRatio="none"/>
+                 <path d="m239.193,213.321h8.47" fill="none" marker-end="url(#pl-arrow-666666)" stroke="#666666" stroke-width=".7"/>
+                 <text font-size="4.041" font-style="italic" text-anchor="middle" xml:space="preserve"><tspan x="160.188" y="147.29">G-Buffers</tspan></text>
+                 <path d="m154.765,148.664 .015,6.744h5.252" fill="none" marker-end="url(#pl-arrow-666666)" stroke="#666666" stroke-width=".7"/>
+                </g>
+                <g class="mod" transform="translate(-19.127 -140.445)" pointer-events="none">
+                 <text fill="#437d93" font-size="4.769" font-weight="bold" text-anchor="middle" xml:space="preserve"><tspan x="178.093" y="177.446">Budget</tspan><tspan x="178.093" y="182.785">Module <tspan font-family="Cambria,'Times New Roman',Times,'Liberation Serif',serif" font-style="italic" font-weight="normal">D</tspan></tspan></text>
+                 <path d="m163.058,158.572h4.213l4.993-9.17h-4.213z" fill="#adc2d6"/><path d="m167.271,158.572v15.872l4.993-9.17v-15.872z" fill="#d7f0ff"/><path d="m163.058,158.572h4.213v15.872h-4.213z" fill="#86a3bf"/>
+                 <path d="m167.966,159.678h3.16l3.744-6.878h-3.16z" fill="#adc2d6"/><path d="m171.125,159.678v11.904l3.744-6.878v-11.904z" fill="#d7f0ff"/><path d="m167.966,159.678h3.16v11.904h-3.16z" fill="#86a3bf"/>
+                 <path d="m171.786,160.567h2.37l2.808-5.158h-2.37z" fill="#adc2d6"/><path d="m174.156,160.567 0,8.928 2.808-5.158v-8.928z" fill="#d7f0ff"/><path d="m171.786,160.567h2.37l0,8.928-2.37,0z" fill="#86a3bf"/>
+                 <path d="m175.178,161.976h3.74l1.145-2.216h-3.74z" fill="#adc2d6"/><path d="m178.918,161.976v3.525l1.145-2.216v-3.525z" fill="#d7f0ff"/><path d="m175.178,161.976h3.74v3.525h-3.74z" fill="#86a3bf"/>
+                 <path d="m179.519,160.634 2.338,0 2.771-5.09h-2.338z" fill="#adc2d6"/><path d="m181.857,160.634v8.81l2.771-5.09v-8.81z" fill="#d7f0ff"/><path d="m179.519,160.634 2.338,0v8.81h-2.338z" fill="#86a3bf"/>
+                 <path d="m182.723,159.662h3.294l3.904-6.878h-3.294z" fill="#adc2d6"/><path d="m186.017,159.662v11.905l3.904-6.878v-11.905z" fill="#d7f0ff"/><path d="m182.723,159.662h3.294v11.905h-3.294z" fill="#86a3bf"/>
+                 <path d="m187.003,158.612h4.195l4.972-9.149h-4.195z" fill="#adc2d6"/><path d="m191.198,158.612v15.834l4.972-9.149v-15.834z" fill="#d7f0ff"/><path d="m187.003,158.612h4.195v15.834h-4.195z" fill="#86a3bf"/>
+                 <text transform="scale(.99723 1.002778)" fill="#ff6600" font-size="5.011" text-anchor="middle" xml:space="preserve"><tspan x="195.519" y="150.369">🔥</tspan></text>
+                </g>
+               </g>
+               <!-- Sample-aware VLM -->
+               <g class="part" data-part="vlm">
+                <path class="hit" d="M224.45 0L313.04 0L313.04 83.07L266.09 83.07L266.09 49.84L224.45 49.84Z" fill="none" pointer-events="all"/>
+                <g class="rest" transform="translate(-19.127 -140.445)" pointer-events="none">
+                 <rect x="246.507" y="161.431" width="61.02" height="10.124" rx="2.039" fill="#fafcf2" stroke="#447821" stroke-width=".5"/>
+                 <rect x="246.538" y="142.829" width="49.773" height="16.983" rx="2.553" fill="#fafcf2" stroke="#447821" stroke-width=".6"/>
+                 <path d="m304.561,173.85c0,0-.99,3.349-2.985,5.303-1.995,1.955-5.133,2.075-5.133,2.075" fill="none" marker-end="url(#pl-arrow-447821)" stroke="#447821" stroke-opacity=".933" stroke-width=".5"/>
+                 <image href="static/images/qapt/pipeline/scheme_1.webp" x="254.045" y="144.202" width="13.841" height="10.36" preserveAspectRatio="none"/>
+                 <image href="static/images/qapt/pipeline/scheme_2.webp" x="251.866" y="145.371" width="13.786" height="10.264" preserveAspectRatio="none"/>
+                 <text font-size="3.444" font-style="italic" xml:space="preserve"><tspan x="270.761" y="150.155">Sampling scheme</tspan><tspan x="270.761" y="153.6">embeddings</tspan></text>
+                 <path d="m265.539,191.846v-4.072" fill="none" marker-end="url(#pl-arrow-666666)" stroke="#666666" stroke-width=".7"/>
+                 <image href="static/images/qapt/pipeline/scheme_2.webp" x="249.907" y="146.599" width="13.786" height="10.264" preserveAspectRatio="none"/>
+                 <image href="static/images/qapt/pipeline/scheme_2.webp" x="247.773" y="148.06" width="13.786" height="10.264" preserveAspectRatio="none"/>
+                 <g transform="matrix(1.644321 0 0 1.644321 -160.583 -129.898)">
+                  <rect x="248.686" y="178.352" width="3.867" height="3.898" fill="#63af2f" stroke="#447821" stroke-width=".243"/>
+                  <image transform="matrix(1.36732 0 0 1.36732 -99.087 -65.519)" href="static/images/qapt/pipeline/patch_1.webp" x="254.485" y="178.486" width="2.55" height="2.631" preserveAspectRatio="none"/>
+                 </g>
+                 <g transform="matrix(1.644321 0 0 1.644321 -160.583 -129.898)">
+                  <rect x="253.188" y="178.352" width="3.867" height="3.898" fill="#63af2f" stroke="#447821" stroke-width=".243"/>
+                  <image transform="matrix(1.36732 0 0 1.36732 -98.269 -65.566)" href="static/images/qapt/pipeline/patch_2.webp" x="257.174" y="178.486" width="2.55" height="2.631" preserveAspectRatio="none"/>
+                 </g>
+                 <g transform="matrix(1.644321 0 0 1.644321 -160.583 -129.898)">
+                  <rect x="257.69" y="178.352" width="3.867" height="3.898" fill="#63af2f" stroke="#447821" stroke-width=".243"/>
+                  <image transform="matrix(1.36732 0 0 1.36732 -90.128 -69.393)" href="static/images/qapt/pipeline/patch_3.webp" x="254.543" y="181.293" width="2.55" height="2.631" preserveAspectRatio="none"/>
+                 </g>
+                 <g transform="matrix(1.644321 0 0 1.644321 -160.583 -129.898)">
+                  <rect x="262.25" y="178.323" width="3.867" height="3.898" fill="#63af2f" stroke="#447821" stroke-width=".243"/>
+                  <image transform="matrix(1.36732 0 0 1.36732 -89.201 -69.422)" href="static/images/qapt/pipeline/patch_4.webp" x="257.174" y="181.293" width="2.55" height="2.631" preserveAspectRatio="none"/>
+                 </g>
+                 <g transform="matrix(1.644321 0 0 1.644321 -160.583 -129.898)">
+                  <rect x="266.781" y="178.323" width="3.867" height="3.898" fill="#63af2f" stroke="#447821" stroke-width=".243"/>
+                  <image transform="matrix(1.36732 0 0 1.36732 -81.369 -72.75)" href="static/images/qapt/pipeline/patch_5.webp" x="254.777" y="183.748" width="2.55" height="2.631" preserveAspectRatio="none"/>
+                 </g>
+                 <g transform="matrix(1.644321 0 0 1.644321 -160.583 -129.898)">
+                  <rect x="271.283" y="178.323" width="3.867" height="3.898" fill="#63af2f" stroke="#447821" stroke-width=".243"/>
+                  <image transform="matrix(1.36732 0 0 1.36732 -80.401 -72.75)" href="static/images/qapt/pipeline/patch_6.webp" x="257.378" y="183.748" width="2.55" height="2.631" preserveAspectRatio="none"/>
+                 </g>
+                 <text font-size="3.444" font-style="italic" xml:space="preserve"><tspan x="293.664" y="165.947">Relevant </tspan><tspan x="293.664" y="169.392">patches</tspan></text>
+                 <path d="m298.061,151.855h7.358" fill="none" marker-end="url(#pl-arrow-666666)" stroke="#666666" stroke-width=".7"/>
+                 <rect x="246.507" y="173.172" width="47.064" height="10.124" rx="2.039" fill="#ececec" stroke="#666666" stroke-width=".5"/>
+                 <g transform="matrix(1.378542 0 0 1.378542 -94.526 -77.683)">
+                  <rect x="248.676" y="183.847" width="3.867" height="3.898" fill="#f2f2f2" stroke="#808080" stroke-width=".29"/>
+                  <rect x="248.873" y="183.984" width="3.486" height="3.597"/>
+                 </g>
+                 <g transform="matrix(1.378542 0 0 1.378542 -94.526 -77.683)">
+                  <rect x="253.217" y="183.847" width="3.867" height="3.898" fill="#f2f2f2" stroke="#808080" stroke-width=".29"/>
+                  <rect x="253.414" y="183.984" width="3.486" height="3.597"/>
+                 </g>
+                 <g transform="matrix(1.378542 0 0 1.378542 -94.526 -77.683)">
+                  <rect x="257.807" y="183.847" width="3.867" height="3.898" fill="#f2f2f2" stroke="#808080" stroke-width=".29"/>
+                  <rect x="258.004" y="183.984" width="3.486" height="3.597"/>
+                 </g>
+                 <g transform="matrix(1.378542 0 0 1.378542 -94.526 -77.683)">
+                  <rect x="262.425" y="183.847" width="3.867" height="3.898" fill="#f2f2f2" stroke="#808080" stroke-width=".29"/>
+                  <rect x="262.622" y="183.984" width="3.486" height="3.597"/>
+                 </g>
+                 <text font-size="3.444" font-style="italic" xml:space="preserve"><tspan x="274.482" y="177.688">Background </tspan><tspan x="274.482" y="181.133">patches</tspan></text>
+                 <text font-size="3.444" font-style="italic" xml:space="preserve"><tspan x="305.508" y="176.607">Asymmetric</tspan><tspan x="305.508" y="180.052">attention</tspan></text>
+                 <rect x="286.111" y="185.574" width="45.062" height="37.16" rx="3.692" fill="#fafcf2" stroke="#447821" stroke-dasharray=".5 .5" stroke-width=".5"/>
+                 <path d="m306.445,185.941 4.389-4.05 .721,4.086" fill="#fafcf2" stroke="#447821" stroke-dasharray=".5 .5" stroke-width=".5"/>
+                 <g stroke="#217833" stroke-width=".501">
+                  <rect x="305.693" y="196.891" width="3.078" height="3.078" fill="#c9e5c9"/><rect x="309.073" y="196.891" width="3.078" height="3.078" fill="#c9e5c9"/><rect x="312.453" y="196.891" width="3.078" height="3.078" fill="#85c485"/><rect x="315.833" y="196.891" width="3.078" height="3.078" fill="#91c991"/><rect x="319.213" y="196.891" width="3.078" height="3.078" fill="#c9e5c9"/><rect x="322.593" y="196.891" width="3.078" height="3.078" fill="#489648"/><rect x="325.973" y="196.891" width="3.078" height="3.078" fill="#99d999"/>
+                  <rect x="305.693" y="200.271" width="3.078" height="3.078" fill="#489648"/><rect x="309.073" y="200.271" width="3.078" height="3.078" fill="#deefde"/><rect x="312.453" y="200.271" width="3.078" height="3.078" fill="#85c485"/><rect x="315.833" y="200.271" width="3.078" height="3.078" fill="#c9e5c9"/><rect x="319.213" y="200.271" width="3.078" height="3.078" fill="#489648"/><rect x="322.593" y="200.271" width="3.078" height="3.078" fill="#c9e5c9"/><rect x="325.973" y="200.271" width="3.078" height="3.078" fill="#c9e5c9"/>
+                  <rect x="305.693" y="203.651" width="3.078" height="3.078" fill="#99d999"/><rect x="309.073" y="203.651" width="3.078" height="3.078" fill="#489648"/><rect x="312.453" y="203.651" width="3.078" height="3.078" fill="#c9e5c9"/><rect x="315.833" y="203.651" width="3.078" height="3.078" fill="#99d999"/><rect x="319.213" y="203.651" width="3.078" height="3.078" fill="#c9e5c9"/><rect x="322.593" y="203.651" width="3.078" height="3.078" fill="#85c485"/><rect x="325.973" y="203.651" width="3.078" height="3.078" fill="#c9e5c9"/>
+                  <rect x="305.693" y="207.031" width="3.078" height="3.078" fill="#c9e5c9"/><rect x="309.073" y="207.031" width="3.078" height="3.078" fill="#85c485"/><rect x="312.453" y="207.031" width="3.078" height="3.078" fill="#c9e5c9"/><rect x="315.833" y="207.031" width="3.078" height="3.078" fill="#deefde"/><rect x="319.213" y="207.031" width="3.078" height="3.078" fill="#91c991"/><rect x="322.593" y="207.031" width="3.078" height="3.078" fill="#c9e5c9"/><rect x="325.973" y="207.031" width="3.078" height="3.078" fill="#91c991"/>
+                 </g>
+                 <g stroke="#666666" stroke-width=".501">
+                  <rect x="305.693" y="210.411" width="3.078" height="3.078" fill="#ececec" opacity=".319"/><rect x="309.073" y="210.411" width="3.078" height="3.078" fill="#ececec" opacity=".319"/><rect x="312.453" y="210.411" width="3.078" height="3.078" fill="#ececec" opacity=".319"/><rect x="315.833" y="210.411" width="3.078" height="3.078" fill="#ececec" opacity=".319"/><rect x="319.213" y="210.411" width="3.078" height="3.078" fill="#ececec" opacity=".319"/><rect x="322.593" y="210.411" width="3.078" height="3.078" fill="#ececec" opacity=".319"/><rect x="325.973" y="210.411" width="3.078" height="3.078" fill="#ececec" opacity=".319"/>
+                  <rect x="305.693" y="213.791" width="3.078" height="3.078" fill="#ececec" opacity=".319"/><rect x="309.073" y="213.791" width="3.078" height="3.078" fill="#ececec" opacity=".319"/><rect x="312.453" y="213.791" width="3.078" height="3.078" fill="#ececec" opacity=".319"/><rect x="315.833" y="213.791" width="3.078" height="3.078" fill="#ececec" opacity=".319"/><rect x="319.213" y="213.791" width="3.078" height="3.078" fill="#ececec" opacity=".319"/><rect x="322.593" y="213.791" width="3.078" height="3.078" fill="#ececec" opacity=".319"/><rect x="325.973" y="213.791" width="3.078" height="3.078" fill="#ececec" opacity=".319"/>
+                  <rect x="305.693" y="217.171" width="3.078" height="3.078" fill="#ececec" opacity=".319"/><rect x="309.073" y="217.171" width="3.078" height="3.078" fill="#ececec" opacity=".319"/><rect x="312.453" y="217.171" width="3.078" height="3.078" fill="#ececec" opacity=".319"/><rect x="315.833" y="217.171" width="3.078" height="3.078" fill="#ececec" opacity=".319"/><rect x="319.213" y="217.171" width="3.078" height="3.078" fill="#ececec" opacity=".319"/><rect x="322.593" y="217.171" width="3.078" height="3.078" fill="#ececec" opacity=".319"/><rect x="325.973" y="217.171" width="3.078" height="3.078" fill="#ececec" opacity=".319"/>
+                 </g>
+                 <text transform="scale(1.087422 .919606)" fill="#e6e6e6" font-size="6.942" stroke="#666666" stroke-width=".401" text-anchor="middle" xml:space="preserve"><tspan x="291.935" y="236.78">🔒︎</tspan></text>
+                 <text font-size="3.444" font-style="italic" xml:space="preserve"><tspan x="288.868" y="189.953">In each attention layer:</tspan></text>
+                 <g transform="matrix(.855165 0 0 .855165 92.856 39.677)">
+                  <rect x="248.686" y="178.352" width="3.867" height="3.898" fill="#63af2f" stroke="#447821" stroke-width=".468"/>
+                  <image transform="matrix(1.36732 0 0 1.36732 -99.087 -65.519)" href="static/images/qapt/pipeline/token_1.webp" x="254.485" y="178.486" width="2.55" height="2.631" preserveAspectRatio="none"/>
+                 </g>
+                 <g transform="matrix(.855165 0 0 .855165 92.31 39.677)">
+                  <rect x="253.188" y="178.352" width="3.867" height="3.898" fill="#63af2f" stroke="#447821" stroke-width=".468"/>
+                  <image transform="matrix(1.36732 0 0 1.36732 -98.269 -65.566)" href="static/images/qapt/pipeline/token_2.webp" x="257.174" y="178.486" width="2.55" height="2.631" preserveAspectRatio="none"/>
+                 </g>
+                 <g transform="matrix(.855165 0 0 .855165 91.672 39.677)">
+                  <rect x="257.69" y="178.352" width="3.867" height="3.898" fill="#63af2f" stroke="#447821" stroke-width=".468"/>
+                  <image transform="matrix(1.36732 0 0 1.36732 -90.128 -69.393)" href="static/images/qapt/pipeline/token_3.webp" x="254.543" y="181.293" width="2.55" height="2.631" preserveAspectRatio="none"/>
+                 </g>
+                 <g transform="matrix(.855165 0 0 .855165 91.125 39.702)">
+                  <rect x="262.25" y="178.323" width="3.867" height="3.898" fill="#63af2f" stroke="#447821" stroke-width=".468"/>
+                  <image transform="matrix(1.36732 0 0 1.36732 -89.201 -69.422)" href="static/images/qapt/pipeline/token_4.webp" x="257.174" y="181.293" width="2.55" height="2.631" preserveAspectRatio="none"/>
+                 </g>
+                 <g transform="matrix(.868916 0 0 .869198 102.868 32.338)">
+                  <rect x="248.676" y="183.847" width="3.867" height="3.898" fill="#f2f2f2" stroke="#808080" stroke-width=".46"/>
+                  <rect x="248.873" y="183.984" width="3.486" height="3.597"/>
+                 </g>
+                 <g transform="matrix(.868916 0 0 .869198 106.306 32.338)">
+                  <rect x="248.676" y="183.847" width="3.867" height="3.898" fill="#f2f2f2" stroke="#808080" stroke-width=".46"/>
+                  <rect x="248.873" y="183.984" width="3.486" height="3.597"/>
+                 </g>
+                 <g transform="matrix(.868916 0 0 .869198 109.788 32.338)">
+                  <rect x="248.676" y="183.847" width="3.867" height="3.898" fill="#f2f2f2" stroke="#808080" stroke-width=".46"/>
+                  <rect x="248.873" y="183.984" width="3.486" height="3.597"/>
+                 </g>
+                 <g transform="matrix(.855165 0 0 .855165 87.873 44.057)">
+                  <rect x="248.686" y="178.352" width="3.867" height="3.898" fill="#63af2f" stroke="#447821" stroke-width=".468"/>
+                  <image transform="matrix(1.36732 0 0 1.36732 -99.087 -65.519)" href="static/images/qapt/pipeline/token_1.webp" x="254.485" y="178.486" width="2.55" height="2.631" preserveAspectRatio="none"/>
+                 </g>
+                 <g transform="matrix(.855165 0 0 .855165 84.023 47.56)">
+                  <rect x="253.188" y="178.352" width="3.867" height="3.898" fill="#63af2f" stroke="#447821" stroke-width=".468"/>
+                  <image transform="matrix(1.36732 0 0 1.36732 -98.269 -65.566)" href="static/images/qapt/pipeline/token_2.webp" x="257.174" y="178.486" width="2.55" height="2.631" preserveAspectRatio="none"/>
+                 </g>
+                 <g transform="matrix(.855165 0 0 .855165 80.174 50.976)">
+                  <rect x="257.69" y="178.352" width="3.867" height="3.898" fill="#63af2f" stroke="#447821" stroke-width=".468"/>
+                  <image transform="matrix(1.36732 0 0 1.36732 -90.128 -69.393)" href="static/images/qapt/pipeline/token_3.webp" x="254.543" y="181.293" width="2.55" height="2.631" preserveAspectRatio="none"/>
+                 </g>
+                 <g transform="matrix(.855165 0 0 .855165 76.274 54.374)">
+                  <rect x="262.25" y="178.323" width="3.867" height="3.898" fill="#63af2f" stroke="#447821" stroke-width=".468"/>
+                  <image transform="matrix(1.36732 0 0 1.36732 -89.201 -69.422)" href="static/images/qapt/pipeline/token_4.webp" x="257.174" y="181.293" width="2.55" height="2.631" preserveAspectRatio="none"/>
+                 </g>
+                 <g transform="matrix(.868916 0 0 .869198 84.435 50.644)">
+                  <rect x="248.676" y="183.847" width="3.867" height="3.898" fill="#f2f2f2" stroke="#808080" stroke-width=".46"/>
+                  <rect x="248.873" y="183.984" width="3.486" height="3.597"/>
+                 </g>
+                 <g transform="matrix(.868916 0 0 .869198 84.435 54.06)">
+                  <rect x="248.676" y="183.847" width="3.867" height="3.898" fill="#f2f2f2" stroke="#808080" stroke-width=".46"/>
+                  <rect x="248.873" y="183.984" width="3.486" height="3.597"/>
+                 </g>
+                 <g transform="matrix(.868916 0 0 .869198 84.435 57.52)">
+                  <rect x="248.676" y="183.847" width="3.867" height="3.898" fill="#f2f2f2" stroke="#808080" stroke-width=".46"/>
+                  <rect x="248.873" y="183.984" width="3.486" height="3.597"/>
+                 </g>
+                 <path d="m295.584,178.634c0,0 2.559,.24 4.023-.905 1.464-1.145 1.92-3.314 1.92-3.314" fill="none" marker-end="url(#pl-arrow-4d4d4d)" stroke="#4d4d4d" stroke-dasharray=".5 .5" stroke-opacity=".933" stroke-width=".5"/>
+                 <text fill="#005500" font-size="3.444" font-style="italic" font-weight="bold" xml:space="preserve"><tspan x="288.43" y="204.317">Update</tspan></text>
+                 <text fill="#999999" font-size="3.444" font-style="italic" font-weight="bold" xml:space="preserve"><tspan x="288.693" y="216.755">Frozen</tspan></text>
+                </g>
+                <g class="mod" transform="translate(-19.127 -140.445)" pointer-events="none">
+                 <path d="m309.558,149.048h20.163l2.451-5.334h-20.163z" fill="#add6b1"/><path d="m329.722,149.048v17.54l2.451-5.334v-17.54z" fill="#dfffd7"/><path d="m309.558,149.048h20.163v17.54h-20.163z" fill="#90bf86"/>
+                 <text fill="#2d5016" font-size="4.29" font-weight="bold" text-anchor="middle" xml:space="preserve"><tspan x="319.131" y="154.164">Sample-</tspan><tspan x="319.131" y="158.901">aware</tspan><tspan x="319.131" y="163.638">VLM</tspan></text>
+                 <text transform="scale(.99723 1.002778)" fill="#ff6600" font-size="5.011" text-anchor="middle" xml:space="preserve"><tspan x="329.885" y="149.132">🔥</tspan></text>
+                </g>
+               </g>
+              </svg>
+            </figure>
+            <!-- <p class="hint">Hover a step to find it in the pipeline, click it for details.</p> -->
+
+            <div class="steps" role="tablist" aria-label="Method steps">
+              <button class="step is-active reveal" role="tab" aria-selected="true" data-step="u" style="--c:var(--c-u)">
+                <span class="step-head"><span class="step-no">1</span><span class="step-name">Relevance module</span></span>
+                <span class="step-q">Where and what to look at?</span>
+                <span class="step-desc">We first train a relevance module to predict the relevant regions and path components (diffuse/glossy/transmission) of each input question.</span>
+              </button>
+              <button class="step reveal" role="tab" aria-selected="false" data-step="d" style="--c:var(--c-d);--d:.07s">
+                <span class="step-head"><span class="step-no">2</span><span class="step-name">Budget module</span></span>
+                <span class="step-q">How much effort should we spend?</span>
+                <span class="step-desc">We trace sparse probe samples to estimate the sampling difficulty and predict the sampling budget by a budget module. Then we render the image.</span>
+              </button>
+              <button class="step reveal" role="tab" aria-selected="false" data-step="vlm" style="--c:var(--c-vlm);--d:.14s">
+                <span class="step-head"><span class="step-no">3</span><span class="step-name">Sample-aware VLM</span></span>
+                <span class="step-q">How did this image rendered?</span>
+                <span class="step-desc">We fine-tune the VLM on our adaptively sampled renderings, making it aware of the sampling scheme (i.e., the relevance and budgets). An asymmetric attention is introduced to further speed up.</span>
+              </button>
+              <button class="step reveal" role="tab" aria-selected="false" data-step="train" style="--c:var(--c-train);--d:.21s">
+                <span class="step-head"><span class="step-no">4</span><span class="step-name">Two-pass training</span></span>
+                <span class="step-q">What does the VLM really use?</span>
+                <span class="step-desc">We first train VLM teachers to provide relevance and budget labels, and use them to fine-tune our modules. A final VLM is then fine-tuned on the outputs of the fine-tuned modules.</span>
+              </button>
+            </div>
+
+            <div class="step-panels">
+              <!-- 1. Relevance module -->
+              <div class="step-panel is-active" role="tabpanel" data-panel="u" style="--c:var(--c-u)">
+                <div>
+                  <div class="only-wide">
+                    <p class="flow-label">Inputs · low-resolution G-buffers, detector boxes, question</p>
+                    <div class="thumbs">
+                      <figure><img src="static/images/qapt/gb_albedo.webp" alt="Albedo G-buffer" loading="lazy"><figcaption>Albedo</figcaption></figure>
+                      <figure><img src="static/images/qapt/gb_normal.webp" alt="Normal G-buffer" loading="lazy"><figcaption>Normal</figcaption></figure>
+                      <figure><img src="static/images/qapt/gb_depth.webp" alt="Depth G-buffer" loading="lazy"><figcaption>Depth</figcaption></figure>
                     </div>
+                    <p class="flow-arrow">▼</p>
+                  </div>
+                  <p class="flow-label">Output · relevance per path component</p>
+                  <div class="thumbs">
+                    <figure><img src="static/images/qapt/ud_q1_diffuse.webp" alt="Diffuse relevance map" loading="lazy"><figcaption><i style="--c:var(--c-diffuse)"></i>Diffuse</figcaption></figure>
+                    <figure><img src="static/images/qapt/ud_q1_glossy.webp" alt="Glossy relevance map" loading="lazy"><figcaption><i style="--c:var(--c-glossy)"></i>Glossy</figcaption></figure>
+                    <figure><img src="static/images/qapt/ud_q1_trans.webp" alt="Transmission relevance map" loading="lazy"><figcaption><i style="--c:var(--c-trans)"></i>Transmission</figcaption></figure>
+                  </div>
+                </div>
+                <div>
+                  <h3 class="title is-5"><span class="step-no">1</span>Find the clue</h3>
+                  <div class="content">
+                    <ul>
+                      <li>For <span class="q">“What is <b>behind</b> the colourless glass container?”</span>, the module lights up every glass container, mostly in its transmission component.</li>
+                      <li>It reads ¼-resolution G-buffers, boxes from a frozen open-vocabulary detector and a question embedding from the VLM, and predicts a relevance map for each 4×4 pixel block and component.
+                      <li>It is supervised by evidence region labels, not by the VQA answer: the VLM still has to read and reason. 
+                        <!-- <span class="kbd">≈ 9 ms</span></li> -->
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <!-- 2. Budget module -->
+              <div class="step-panel" role="tabpanel" data-panel="d" style="--c:var(--c-d)">
+                <div class="budget" id="budget">
+                  <figure><img src="static/images/qapt/budget_glass_3.webp" class="is-on" alt="Adaptively sampled glass container" loading="lazy"><span class="cap">glass container</span></figure>
+                  <figure><img src="static/images/qapt/budget_mugs_3.webp" class="is-on" alt="Adaptively sampled mugs" loading="lazy"><span class="cap">mugs</span></figure>
+                  <div class="budget-ctl">
+                    <span class="budget-read"><span data-budget-mult>1×</span><small data-budget-spp>0.82 spp</small></span>
+                    <input type="range" min="0" max="5" step="1" value="3" aria-label="Global budget multiplier">
+                    <span class="budget-acc" data-budget-acc>84.0% accuracy</span>
+                  </div>
+                </div>
+                <div>
+                  <h3 class="title is-5"><span class="step-no">2</span>Render the clue</h3>
+                  <div class="content">
+                    <ul>
+                      <li>Our budget module predicts two factors: </li>
+                      <ul>
+                        <li><b>Number of samples.</b> A tiny MLP predicts an overall budget, which is distributed by the relevance score.</li>
+                        <li><b>Path length.</b> Controlled by Russian roulette survival probability, shortening unimportant paths and staying unbiased.</li>
+                      </ul>
+                      <li>Shoot sparse probe samples inside the relevant region to measure its difficulty in the first place.</li>
+                      <li>Pixels outside the relevant regions receives no samples at all.</li>
+                         <!-- <span class="kbd">≈ 12 ms</span></li> -->
+                      <!-- <li><b>Drag the dial</b> to scale the budget globally: with more samples, cues such as highlights stand out from the noise. We keep 1×.</li> -->
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <!-- 3. Sample-aware VLM -->
+              <div class="step-panel" role="tabpanel" data-panel="vlm" style="--c:var(--c-vlm)">
+                <div>
+                  <div class="patches" id="patches"><img src="static/images/qapt/ud_q1_ours.webp" alt="Adaptively sampled rendering divided into image patches" loading="lazy"></div>
+                  <div class="patch-legend">
+                    <span><i style="background:var(--c-vlm)"></i>relevant patches → language model</span>
+                    <span><i style="background:#1d1d1d"></i>black canvas: cached once, then dropped</span>
+                  </div>
+                </div>
+                <div>
+                  <h3 class="title is-5"><span class="step-no">3</span>Read the clue</h3>
+                  <div class="content">
+                    <ul>
+                      <li>Our adaptively sampled renderings are naturally compute-efficient, and avoid irrelevant distractors.</li>
+                      <li>We fine-tune Qwen3-VL-8B with:</li>
+                      <ul>
+                        <li><b>Sampling scheme awareness.</b> Each patch embedding also receives its relevances and budgets.</li>
+                        <li><b>Asymmetric attention.</b> Relevant patches attend to background ones as a black canvas, while never vice versa. </li>
+                      </ul>
+                      <li>The "canvas" is pre-computed once and cached. Only relevant tokens enter the language model.
+                         <!-- <span class="kbd">660 → 45 tokens</span> <span class="kbd">145 → 44 ms</span></li> -->
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <!-- 4. Two-pass training -->
+              <div class="step-panel" role="tabpanel" data-panel="train" style="--c:var(--c-train)">
+                <!-- Relevance maps of the same three questions after each training pass (same scene as the demo below) -->
+                <div>
+                  <p class="flow-label">Pass 1 · labels from the QA generator</p>
+                  <div class="thumbs">
+                    <figure><img src="static/images/qapt/pass1_glass.webp" alt="Relevance map after pass 1 for: What is behind the colourless glass container?" loading="lazy"></figure>
+                    <figure><img src="static/images/qapt/pass1_mug.webp" alt="Relevance map after pass 1 for: Which way is the handle of the polished mug pointing to?" loading="lazy"></figure>
+                    <figure><img src="static/images/qapt/pass1_vase.webp" alt="Relevance map after pass 1 for: What sits closest to the vase floating above the table?" loading="lazy"></figure>
+                  </div>
+                  <p class="flow-arrow">▼</p>
+                  <p class="flow-label">Pass 2 · labels from VLM teachers</p>
+                  <div class="thumbs">
+                    <figure><img src="static/images/qapt/pass2_glass.webp" alt="Relevance map after pass 2 for: What is behind the colourless glass container?" loading="lazy"></figure>
+                    <figure><img src="static/images/qapt/pass2_mug.webp" alt="Relevance map after pass 2 for: Which way is the handle of the polished mug pointing to?" loading="lazy"></figure>
+                    <figure><img src="static/images/qapt/pass2_vase.webp" alt="Relevance map after pass 2 for: What sits closest to the vase floating above the table?" loading="lazy"></figure>
+                  </div>
+                  <p class="note mt-2">Relevance maps visualisation. Pass 1 marks the candidate objects evenly from generator labels. Pass 2 puts the weight where the VLM’s answer depends on.</p>
+                </div>
+                <div>
+                  <h3 class="title is-5"><span class="step-no">4</span>Let the VLM say what it needs</h3>
+                  <div class="content">
+                    <ul>
+                      <li>Where the evidence lies and how many samples suffice are not directly observable. The generator label is only a rough approximation.</li>
+                      <li>We train our modules on generator labels, and use their outputs to train two VLM teachers</li>
+                      <li>VLM teachers answer on unseen datasets, and we collect their attention and the smallest possible sampling budgets as fine labels</li>
+                      <li>We improve our modules based on these labels from VLM teachers, and use their outputs to train our final VLM.</li>
+                      <!-- <ul>
+                        <li><b>Relevance labels.</b> Integrated gradients of the correct option show which patches a teacher’s answer depends on.</li>
+                        <li><b>Budget labels.</b> The smallest of five budgets whose probability of the correct answer stays within 0.05 of the best.</li>
+                      </ul> -->
+                      <!-- <li>Teachers only label scenes from the fold they have not seen, and are not used for the final evaluation.</li> -->
+                    </ul>
                   </div>
                 </div>
               </div>
             </div>
-          </section>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- End method -->
 
-          <!-- Teaser video-->
-          <section class="hero teaser">
-            <div class="container is-max-desktop">
-              <div class="hero-body" width=device-width, initial-scale=1.0>
-                <video id="teaser-video" src="teaser.mp4" data-rate="1.5"
-                  autoplay muted loop playsinline disablepictureinpicture
-                  oncontextmenu="return false;"
-                  style="width: 100%; height: auto; display: block; pointer-events: none;"></video>
-                <h2 class="subtitle has-text-justified">
-                  <br>
-                  We propose QAPT, a novel path tracing (PT) pipeline that reads the questions first, then allocates samples to optimise for the
-downstream vision-language model (VLM)’s accuracy, instead of the satisfaction of human eyes. 
-                </h2>
-              </div>
+    <!-- Demo: one scene, three questions (Fig. 4 of the paper) -->
+    <section class="section hero is-light" id="demo">
+      <div class="container is-max-desktop has-text-centered">
+        <h2 class="title is-3 sec-title">Visual comparison</h2>
+        <p class="lead">Given the same scene, QAPT renders differently for different input questions, featuring the most relevant regions and components. .</p>
+        <!-- Scene tabs, filled in by qapt.js (SCENES) -->
+        <div class="chips scene-tabs" data-scenes role="tablist" aria-label="Scenes"></div>
+        <div class="demo reveal">
+          <div class="cmp" id="cmp" tabindex="0" role="slider" aria-label="Drag to compare the QAPT rendering with a baseline" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+            <div class="cmp-base"><img src="static/images/qapt/ud_ref.webp" class="is-on" alt="Reference rendering of the scene" loading="lazy"></div>
+            <div class="cmp-top"><img src="static/images/qapt/ud_q1_ours.webp" class="is-on" alt="QAPT rendering for the selected question" loading="lazy"></div>
+            <div class="cmp-handle"></div>
+            <span class="cmp-tag is-l" data-cmp-right>QAPT · 2.04 spp · 72 ms</span>
+            <span class="cmp-tag is-r" data-cmp-left>Reference · 512 spp · 4218 ms</span>
+            <span class="cmp-q" data-cmp-q>“What is <b>behind</b> the colourless glass container?”</span>
+          </div>
+          <div class="demo-side">
+            <!-- <h3>Ask a question</h3> -->
+            <div data-questions></div>
+            <h3>What QAPT computes</h3>
+            <div class="views" data-views></div>
+            <h3>Compare against</h3>
+            <div class="chips" data-baselines style="justify-content: flex-start;"></div>
+            <div class="readout">
+              <div><strong data-read-spp>2.04</strong>samples per pixel</div>
+              <div><strong data-read-ms>72 ms</strong>render time</div>
+              <div><strong data-read-comp>Transmission</strong>main evidence</div>
             </div>
-          </section>
-          <!-- End teaser video -->
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- End demo -->
 
-          
-          <!-- Comp video-->
-          <section class="hero teaser is-light">
-            <div class="container is-max-desktop">
-              <div class="hero-body" width=device-width, initial-scale=1.0>
-                <video id="comp-video" src="comp.mp4" data-rate="0.5"
-                  autoplay muted loop playsinline disablepictureinpicture
-                  oncontextmenu="return false;"
-                  style="width: 100%; height: auto; display: block; pointer-events: none;"></video>
-                <h2 class="subtitle has-text-justified">
-                  <br>
-                  QAPT can intelligently decide the rendering regions and components from the question, and decide a different sampling budget for different cases.
-                  It naturally allows for saving significant computations in VLM inference by skipping irrelevant parts.
-                  As a result, QAPT achieves shorter end-to-end time with VLM in the loop, and brings higher VQA accuracy.
-                </h2>
-              </div>
+    <!-- Dataset (Fig. 3 of the paper) -->
+    <section class="section hero" id="dataset">
+      <div class="container is-max-desktop has-text-centered">
+        <h2 class="title is-3 sec-title">Dataset</h2>
+        <p class="lead">We build a controlled synthetic VQA dataset where reasoning about hints from accurate appearance and light transport is critical. Each scene holds pairs of objects that differ only in such cues, so the VLM must locate the cue before it can answer.</p>
+        <div class="dataset">
+          <div class="reveal">
+            <figure class="scene" data-zoom="static/images/qapt/dataset_scene.webp">
+              <img src="static/images/qapt/dataset_scene.webp" width="957" height="707" alt="A scene from the dataset: about 25 objects on a table and a shelf at night" loading="lazy">
+              <figcaption><b>Scene example</b>Night · lit from the hallway through a door</figcaption>
+            </figure>
+          </div>
+          <div class="reveal" style="--d:.1s" data-qtypes>
+            <div class="qtype"><strong>Proximity</strong><span class="dots"><i style="--c:var(--c-diffuse)"></i><i style="--c:var(--c-glossy)"></i></span><span class="q">“Which object is located nearest to the shiny bottle?”</span></div>
+            <div class="qtype"><strong>Orientation</strong><span class="dots"><i style="--c:var(--c-diffuse)"></i><i style="--c:var(--c-glossy)"></i></span><span class="q">“Which way is the handle of the matte mug facing?”</span></div>
+            <div class="qtype"><strong>Content</strong><span class="dots"><i style="--c:var(--c-diffuse)"></i><i style="--c:var(--c-glossy)"></i><i style="--c:var(--c-trans)"></i></span><span class="q">“What is placed inside the shiny plate?”</span></div>
+            <div class="qtype"><strong>Count</strong><span class="dots"><i style="--c:var(--c-diffuse)"></i></span><span class="q">“How many … in total are on the table?”</span></div>
+            <div class="qtype"><strong>Identification</strong><span class="dots"><i style="--c:var(--c-diffuse)"></i><i style="--c:var(--c-trans)"></i></span><span class="q">“Seeing through it, what stands behind the glass with water?”</span></div>
+            <p class="note mt-3 mb-2">The evidence of a question can come from:</p>
+            <ul class="comp-key">
+              <li><i style="--c:var(--c-diffuse)"></i><b>Diffuse</b> · base colour, contact shadows</li>
+              <li><i style="--c:var(--c-glossy)"></i><b>Glossy</b> · highlights, reflections</li>
+              <li><i style="--c:var(--c-trans)"></i><b>Transmission</b> · water, look-throughs</li>
+            </ul>
+          </div>
+        </div>
+        <!-- Key numbers of the dataset: the same row as under the teaser, with five columns -->
+        <div class="stat-row" style="--cols:5">
+          <div class="stat reveal"><span class="stat-num" data-count="1400">1,400</span><span class="stat-unit">scenes</span>
+            <!-- <p>700 / 167 / 533 split</p> -->
+          </div>
+          <div class="stat reveal" style="--d:.06s"><span class="stat-num" data-count="9800">9,800</span><span class="stat-unit">QAs</span>
+            <!-- <p>multiple-choice questions</p> -->
+          </div>
+          <div class="stat reveal" style="--d:.12s"><span class="stat-num">∼<span data-count="25">25</span></span><span class="stat-unit">objects per scene</span>
+            <!-- <p>per scene</p> -->
+          </div>
+          <div class="stat reveal" style="--d:.18s"><span class="stat-num" data-count="10">10</span><span class="stat-unit">phrasings per QA type</span>
+            <!-- <p>per question type, 3 held out</p> -->
+          </div>
+          <div class="stat reveal" style="--d:.24s"><span class="stat-num"><span data-count="960">960</span>×<span data-count="720">720</span></span><span class="stat-unit">px</span>
+            <!-- <p>rendering resolution</p> -->
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- End dataset -->
+
+    <!-- Results (Tables 1-4 of the paper and its supplementary material) -->
+    <!-- <section class="section hero is-light" id="results">
+      <div class="container is-max-desktop has-text-centered">
+        <h2 class="title is-3 sec-title">Results</h2>
+        <p class="lead">Most methods struggle with the trade-off between speed and accuracy, while QAPT only focuses on the evidence areas for the VLM, achieving the overall highest accuracy and an interactive frame rate with only ∼0.8 spp on average.</p>
+        <div class="subsec has-text-centered reveal"> -->
+          <!-- <h3 class="title is-5">VQA accuracy against end-to-end time of one render-answer step</h3>
+          <p class="note">Every configuration of our baseline table, measured on an NVIDIA RTX 4090 (chance: 25%).<span class="only-wide"> Hover a point for its numbers, or a group to isolate it.</span></p> -->
+          <!-- <div class="chips mb-2" data-group-chips="scatter"></div>
+          <div class="chart" data-chart="scatter"></div>
+        </div> -->
+        <!-- <div class="cards">
+          <div class="subsec reveal">
+            <h3 class="title is-5">Ablation study</h3>
+            <p class="note">Accuracy lost when one design is removed from the full pipeline (84.0%).</p>
+            <div class="bars" style="--lab:11.8rem">
+              <div class="bar" style="--v:100;--c:#9a9a9a"><span>w/o asymmetric attention</span><span class="bar-track"><i class="bar-fill"></i></span><span class="bar-val">−13.8</span></div>
+              <div class="bar" style="--v:65.9;--c:#9a9a9a;--d:.06s"><span>w/o path component relevance</span><span class="bar-track"><i class="bar-fill"></i></span><span class="bar-val">−9.1</span></div>
+              <div class="bar" style="--v:23.9;--c:#9a9a9a;--d:.12s"><span>w/o sampling scheme as VLM input</span><span class="bar-track"><i class="bar-fill"></i></span><span class="bar-val">−3.3</span></div>
+              <div class="bar" style="--v:19.6;--c:#9a9a9a;--d:.18s"><span>w/o two-pass training</span><span class="bar-track"><i class="bar-fill"></i></span><span class="bar-val">−2.7</span></div>
+              <div class="bar" style="--v:17.4;--c:#9a9a9a;--d:.24s"><span>w/o open-vocab detector</span><span class="bar-track"><i class="bar-fill"></i></span><span class="bar-val">−2.4</span></div>
+              <div class="bar" style="--v:9.4;--c:#9a9a9a;--d:.3s"><span>w/o budget module</span><span class="bar-track"><i class="bar-fill"></i></span><span class="bar-val">−1.3</span></div>
             </div>
-          </section>
-          <!-- End Comp video -->
-
-          <!-- Main curve -->
-          <section class="hero teaser">
-            <div class="container is-max-desktop" style="text-align: center;">
-              <div class="hero-body" width=device-width, initial-scale=1.0>
-                <h2 class="is-size-6">
-                We compare against four groups of methods that can enable PT (or close-fidelity renderings) in VLM loops: rendering accelerations, image-space foveations, VLM accelerations, and uniform PT baseline.
-                </h2>
-                <div class="columns mt-5">
-                  <!-- Left sub-figure -->
-                  <div class="column">
-                    <img src="curve1.png" alt="" style="width: 73%;" loading="lazy">
-                    <h3 class="subtitle has-text-justified">
-                      <br>
-                      Compared to rendering acceleration methods, instead of balancing between rendering speed and visual fidelity, we optimise for VLM understanding by offering spatially incomplete renderings with emphasised evidence, achieving both efficiency and VQA accuracy.
-                    </h3>
-                  </div>
-                  <!-- Right sub-figure: end-to-end time cost (render + VLM) -->
-                  <div class="column">
-                    <img src="curve2.png" alt="" style="width: 80%;" loading="lazy">
-                    <h3 class="subtitle has-text-justified">
-                      <br>
-                      In the right sub-figure, we visualise the end-to-end time cost (render + VLM) for different methods when their VQA accuracy reaches a close level.
-                      Please refer to our paper for the full quantitatives.
-                    </h3>
-                  </div>
-                </div>
-              </div>
+            <p class="note mt-2">Without the budget module, ∼4× extra samples per frame are needed to reach the same accuracy.</p>
+          </div>
+          <div class="subsec reveal" style="--d:.08s">
+            <h3 class="title is-5">Alternative datasets</h3>
+            <p class="note">Public VQA sets re-rendered under night-time indirect lighting. Accuracy (%); uniform PT at 32 spp, reference at 512 spp.</p>
+            <div class="bars" style="--lab:5.4rem">
+              <p class="bar-group">CLEVR (night)</p>
+              <div class="bar is-ours" style="--v:57.9;--c:var(--q-ink)"><span>QAPT</span><span class="bar-track"><i class="bar-fill"></i></span><span class="bar-val">57.9</span></div>
+              <div class="bar" style="--v:48.1"><span>Uniform PT</span><span class="bar-track"><i class="bar-fill"></i></span><span class="bar-val">48.1</span></div>
+              <div class="bar is-ref" style="--v:64.6;--c:#cfcfcf"><span>Reference</span><span class="bar-track"><i class="bar-fill"></i></span><span class="bar-val">64.6</span></div>
+              <p class="bar-group">Spatial457 (night)</p>
+              <div class="bar is-ours" style="--v:52.8;--c:var(--q-ink)"><span>QAPT</span><span class="bar-track"><i class="bar-fill"></i></span><span class="bar-val">52.8</span></div>
+              <div class="bar" style="--v:47.4"><span>Uniform PT</span><span class="bar-track"><i class="bar-fill"></i></span><span class="bar-val">47.4</span></div>
+              <div class="bar is-ref" style="--v:55.5;--c:#cfcfcf"><span>Reference</span><span class="bar-track"><i class="bar-fill"></i></span><span class="bar-val">55.5</span></div>
             </div>
-          </section>
-          <!-- End Main curve -->
-
-          <!-- Paper abstract -->
-          <section class="section hero is-light">
-            <div class="container is-max-desktop">
-              <div class="columns is-centered has-text-centered">
-                <div class="column is-four-fifths">
-                  <h2 class="title is-3">Abstract</h2>
-                  <div class="content has-text-justified">
-                    <p>
-                      Vision-language models (VLMs) are widely applied and
-                      evaluated on rendered images inside embodied-AI or agentic
-                      loops, where they serve as a reward or critic model. Recently,
-                      physically based path tracing (PT) is increasingly
-                      adopted in such pipelines for higher-fidelity rendering, but
-                      at considerable sampling cost, especially for difficult light
-                      transports. We observe that a visually satisfying full rendering
-                      is not always necessary for a VLM to answer the
-                      question, and not all pixels and samples contribute equally
-                      to the answer accuracy. 
-                      <br><br>
-                      We propose QAPT, a questionaware
-                      PT pipeline that allocates samples with emphasis
-                      on the regions and path components that are most relevant
-                      to the question. We first introduce a relevance module
-                      that predicts the significance of each pixel and path component
-                      to the question, and a budget module that predicts
-                      the sampling budget. We allocate the samples according
-                      to the question relevance. After that, our renderings allow
-                      for a fine-tuned sample-aware VLM that ignores regions
-                      without useful samples to answer the question more
-                      efficiently and accurately. 
-                      <br><br>
-                      In evaluations on our controlled
-                      synthetic VQA dataset, QAPT achieves higher VLM accuracy
-                      than rendering and VLM acceleration baselines, using
-                      only 0.8 samples per pixel per frame on average. QAPT enables
-                      PT with VLM in the loop at an interactive frame rate
-                      (∼10 frames per second) on an NVIDIA RTX 4090 GPU,
-                      with ∼+20/54 p.p. success rates and ∼1.6–2.8× end-toend
-                      speedup, compared to other rendering baselines in two
-                      agentic scenarios.
-                    </p>
-                  </div>
-                </div>
-              </div>
+          </div>
+          <div class="subsec reveal" style="--d:.16s">
+            <h3 class="title is-5">Alternative VLMs</h3>
+            <p class="note">Same training data and recipe on other backbones. Accuracy (%) against uniform PT at equal render time.</p>
+            <div class="bars" style="--lab:5.4rem">
+              <p class="bar-group">Qwen3-VL-8B</p>
+              <div class="bar is-ours" style="--v:84.0;--c:var(--q-ink)"><span>QAPT</span><span class="bar-track"><i class="bar-fill"></i></span><span class="bar-val">84.0</span></div>
+              <div class="bar" style="--v:42.8"><span>Uniform PT</span><span class="bar-track"><i class="bar-fill"></i></span><span class="bar-val">42.8</span></div>
+              <p class="bar-group">InternVL3.5-8B</p>
+              <div class="bar is-ours" style="--v:76.0;--c:var(--q-ink)"><span>QAPT</span><span class="bar-track"><i class="bar-fill"></i></span><span class="bar-val">76.0</span></div>
+              <div class="bar" style="--v:41.9"><span>Uniform PT</span><span class="bar-track"><i class="bar-fill"></i></span><span class="bar-val">41.9</span></div>
+              <p class="bar-group">LLaVA-OneVision-7B</p>
+              <div class="bar is-ours" style="--v:85.4;--c:var(--q-ink)"><span>QAPT</span><span class="bar-track"><i class="bar-fill"></i></span><span class="bar-val">85.4</span></div>
+              <div class="bar" style="--v:46.3"><span>Uniform PT</span><span class="bar-track"><i class="bar-fill"></i></span><span class="bar-val">46.3</span></div>
             </div>
-          </section>
-          <!-- End paper abstract -->
+          </div>
+        </div> -->
+      <!-- </div>
+    </section> -->
+    <!-- End results -->
 
-          <!-- Pipeline -->
-          <section class="section hero">
-            <div class="container is-max-desktop">
-              <div class="columns is-centered has-text-centered">
-                <div class="column">
-                  <h2 class="title">Method</h2>
-                  <div class="content has-text-justified">
-                    <img src="pipeline.jpg" />
-                    <p><br>
-                      The pipeline of QAPT. QAPT reads the question before rendering and optimises for the downstream VLM’s needs. 
-                      <ol>
-                        <li>
-                          We first train a relevance module to predict the relevant region and path components (diffuse/glossy/transmission) of each input question.
-                        </li>
-                        <li>
-                          We trace sparse probe samples to estimate the sampling difficulty and predict the sampling budget by a budget module. 
-                        </li>
-                        <li>
-                          Finally, we fine-tune the VLM on our adaptively sampled renderings, also making it aware of the sampling scheme (i.e., the relevance and budgets). 
-                        </li>
-                      </ol>
-                          To take the VLM’s preference into account, we design a two-pass training strategy where VLM teachers are first trained to provide relevance and budget labels
-                          A final VLM is then fine-tuned based on the outputs of the fine-tuned relevance and budget modules.
-                    </p>
-                  </div>
-                </div>
-              </div>
-              
-              <!-- <div class="columns is-centered has-text-centered">
-                <div class="column">
-                  <h2 class="title">Relevance module</h2>
-                  <div class="content has-text-justified">
-                    <img src="depth.png" />
-                    <p>
-                      The effect of the depth refinement network. The weighted
-                      sum of Gaussian depths is not accurate, resulting in
-                      mismatching shadow cues. Therefore, we propose a depth
-                      refinement network to correct the depth.
-                    </p>
-                  </div>
-                </div>
-                <div class="column">
-                  <h2 class="title">Budget module</h2>
-                  <div class="content has-text-justified">
-                    <img src="shadow.png" />
-                    <p>
-                      The illustration of shadow cue computation. First, we
-                      splat the Gaussians onto the camera to get depth values.
-                      Then, we run the depth refinement network to correct them
-                      and locate the shading points P. At last, we splat the
-                      shading points onto the shadow camera to find the
-                      intersections of shadow rays Q, and store the distance
-                      |PQ| as the shadow cue.
-                    </p>
-                  </div>
-                </div>
-              </div> -->
+    <!-- Applications (Fig. 6 and Table 5 of the paper) -->
+    <section class="section hero" id="applications">
+      <div class="container is-max-desktop has-text-centered">
+        <h2 class="title is-3 sec-title">Applications</h2>
+        <p class="lead">We test QAPT in two agentic applications, where the VLM serves as a critic. Compared to other rendering baselines, our pipeline achieves a higher success rate in shorter end-to-end time.</p>
+        <figure class="fig reveal" data-zoom="static/images/qapt/application.webp">
+          <img src="static/images/qapt/application.webp" width="2880" height="1025" alt="Two agentic applications with QAPT and baseline renderings as film strips" loading="lazy">
+        </figure>
+        <div class="apps">
+          <div class="subsec reveal">
+            <h3 class="title is-5">Object moving</h3>
+            <p class="app-q">E.g., “Turn the shiny mug so that its handle points to the left.”</p>
+            <div class="bar-head"><span></span><span>Success rate</span><span></span><span style="text-align:right">Time</span></div>
+            <div class="bars">
+              <div class="bar has-time is-ours" style="--v:56;--c:var(--q-ink)"><span>QAPT</span><span class="bar-track"><i class="bar-fill"></i></span><span class="bar-val">56%</span><span class="bar-time">3.35 s</span></div>
+              <div class="bar has-time" style="--v:36;--d:.06s"><span>EEVEE</span><span class="bar-track"><i class="bar-fill"></i></span><span class="bar-val">36%</span><span class="bar-time">9.05 s</span></div>
+              <div class="bar has-time" style="--v:24;--d:.12s"><span>RTXPT</span><span class="bar-track"><i class="bar-fill"></i></span><span class="bar-val">24%</span><span class="bar-time">5.55 s</span></div>
+              <div class="bar has-time" style="--v:20;--d:.18s"><span>Cycles</span><span class="bar-track"><i class="bar-fill"></i></span><span class="bar-val">20%</span><span class="bar-time">8.20 s</span></div>
             </div>
-          </section>
-          <!-- End pipeline -->
+            <!-- <p class="note mt-2">The agent pushes, pulls or rotates an object until the critic confirms the goal, within 100 render-answer steps.</p> -->
+          </div>
+          <div class="subsec reveal" style="--d:.08s">
+            <h3 class="title is-5">Layout design</h3>
+            <p class="app-q">E.g., “Rearrange the layout so that A is in B, and C is closest to D.”</p>
+            <div class="bar-head"><span></span><span>Success rate</span><span></span><span style="text-align:right">Time</span></div>
+            <div class="bars">
+              <div class="bar has-time is-ours" style="--v:92;--c:var(--q-ink)"><span>QAPT</span><span class="bar-track"><i class="bar-fill"></i></span><span class="bar-val">92%</span><span class="bar-time">2.21 s</span></div>
+              <div class="bar has-time" style="--v:38;--d:.06s"><span>EEVEE</span><span class="bar-track"><i class="bar-fill"></i></span><span class="bar-val">38%</span><span class="bar-time">5.58 s</span></div>
+              <div class="bar has-time" style="--v:32;--d:.12s"><span>RTXPT</span><span class="bar-track"><i class="bar-fill"></i></span><span class="bar-val">32%</span><span class="bar-time">4.05 s</span></div>
+              <div class="bar has-time" style="--v:28;--d:.18s"><span>Cycles</span><span class="bar-track"><i class="bar-fill"></i></span><span class="bar-val">28%</span><span class="bar-time">6.10 s</span></div>
+            </div>
+            <!-- <p class="note mt-2">The agent swaps objects until two conditions hold at once, within 20 steps; the critic answers two questions per step.</p> -->
+          </div>
+        </div>
+        <p class="note mt-3">Time is averaged over successful scenes only. Baselines use 32 spp (Cycles, RTXPT) or 16 TAA samples (EEVEE).</p>
 
-          <!--BibTex citation -->
-          <section class="section" id="BibTeX">
-            <div class="container is-max-desktop content">
-              <h2 class="title">BibTeX</h2>
-              <pre>
-                <code>
+<!--         
+        <details class="more">
+          <summary>Limitations and future work</summary>
+          <div>
+            QAPT produces one rendering for each specific question, which is less efficient when many questions are asked for one view at the same time.
+            Pixels outside the relevant regions are not sampled at all, which might lead to wrong answers if the relevance module completely fails to cover the targets.
+            QAPT also requires an editable open-source VLM as a backbone, as we fine-tune the VLM to read our adaptively sampled images.
+            An interesting future direction is to integrate the confidence and feedback from VLM inference, and to re-sample the relevant regions on the fly.
+          </div>
+        </details> -->
+      </div>
+    </section>
+    <!-- End applications -->
+
+    <!--BibTex citation -->
+    <section class="section" id="BibTeX">
+      <div class="container is-max-desktop content">
+        <h2 class="title">BibTeX</h2>
+        <pre>
+          <code>
 <!-- @article{
-  author={Jiahui Fan and Fujun Luan and Jian Yang and Milos Hasan and Beibei Wang},
-  title={QAPT: Question-Aware Path Tracing for Vision-Lanugage Models},
+  author={Jiahui Fan and Matthias Nießner},
+  title={QAPT: Question-Aware Path Tracing for Vision-Language Models},
   year={2027},
   journal={Proceedings of CVPR 2027},
 } -->
 Coming soon
-                </code>
-              </pre>
+          </code>
+        </pre>
+      </div>
+    </section>
+    <!--End BibTex citation -->
+
+    <footer class="footer">
+      <div class="container">
+        <div class="columns is-centered">
+          <div class="column is-13">
+            <div class="content">
+
+              <p class="note mt-3">
+                This page was built with assistance of <a href="https://claude.com" target="_blank">Claude</a> based on the <a
+                  href="https://github.com/eliahuhorwitz/Academic-project-page-template"
+                  target="_blank">Academic Project Page Template</a> which
+                was adopted from the <a href="https://nerfies.github.io"
+                  target="_blank">Nerfies</a> project page.
+                  <br>
+                You are free to borrow the source code of this website, we
+                just ask that you link back to this page in the footer.
+                <br> This website is licensed under a <a rel="license"
+                  href="http://creativecommons.org/licenses/by-sa/4.0/"
+                  target="_blank">Creative
+                  Commons Attribution-ShareAlike 4.0 International
+                  License</a>.
+              </p>
+
             </div>
-          </section>
-          <!--End BibTex citation -->
+          </div>
+        </div>
+      </div>
+    </footer>
 
-          <footer class="footer">
-            <div class="container">
-              <div class="columns is-centered">
-                <div class="column is-13">
-                  <div class="content">
+    <!-- Statcounter tracking code -->
 
-                    <p>
-                      This page was built using the <a
-                        href="https://github.com/eliahuhorwitz/Academic-project-page-template"
-                        target="_blank">Academic Project Page Template</a> which
-                      was adopted from the <a href="https://nerfies.github.io"
-                        target="_blank">Nerfies</a> project page.
-                      You are free to borrow the source code of this website, we
-                      just ask that you link back to this page in the footer.
-                      <br> This website is licensed under a <a rel="license"
-                        href="http://creativecommons.org/licenses/by-sa/4.0/"
-                        target="_blank">Creative
-                        Commons Attribution-ShareAlike 4.0 International
-                        License</a>.
-                    </p>
+    <!-- You can add a tracker to track page visits by creating an account at statcounter.com -->
 
-                  </div>
-                </div>
-              </div>
-            </div>
-          </footer>
+    <!-- End of Statcounter Code -->
 
-          <!-- Statcounter tracking code -->
+    <!-- Apply per-video playback speed from each <video data-rate="..."> -->
+    <script>
+      document.querySelectorAll('video[data-rate]').forEach(function (v) {
+        var rate = parseFloat(v.dataset.rate);
+        var setRate = function () { v.defaultPlaybackRate = rate; v.playbackRate = rate; };
+        setRate();
+        v.addEventListener('loadedmetadata', setRate);
+        v.addEventListener('play', setRate);
+      });
+    </script>
 
-          <!-- You can add a tracker to track page visits by creating an account at statcounter.com -->
-
-          <!-- End of Statcounter Code -->
-
-          <!-- Apply per-video playback speed from each <video data-rate="..."> -->
-          <script>
-            document.querySelectorAll('video[data-rate]').forEach(function (v) {
-              var rate = parseFloat(v.dataset.rate);
-              var setRate = function () { v.defaultPlaybackRate = rate; v.playbackRate = rate; };
-              setRate();
-              v.addEventListener('loadedmetadata', setRate);
-              v.addEventListener('play', setRate);
-            });
-          </script>
-
-        </body>
-      </html>
+  </body>
+</html>
