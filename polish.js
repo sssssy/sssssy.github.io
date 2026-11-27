@@ -67,14 +67,35 @@
       saber.addEventListener('click', function () { saber.classList.toggle('is-off'); });
     }
 
-    // Obi-Wan: sound rings and a little pop of the speech bubble on every click.
+    // Obi-Wan: sound rings and a little pop of the speech bubble on every click, plus a public tally of all clicks.
+    // The tally is kept by a small Cloudflare Worker of our own, which stores it in Workers KV (binding COUNTS):
+    //   GET <HI_API>/get/<HI_KEY>  reads it,   GET <HI_API>/hit/<HI_KEY>  adds one and returns the new value.
+    // If the Worker cannot be reached, the page just shows no number. A new HI_KEY starts a new tally at zero.
+    var HI_API = 'https://obi-wan-hello-counts.jiahui-fan-1998.workers.dev', HI_KEY = 'said-hi';
     var obi = document.getElementById('obi-wan');
     if (obi) {
-      var table = obi.closest('table');
+      var table = obi.closest('table'), hint = table.querySelector('h2 ~ i small') || table.querySelector('h2 ~ i');
+      var tally = null, count = null;
+      var showCount = function (n) {
+        if (typeof n !== 'number' || !hint) return;
+        count = n;
+        if (!tally) { tally = document.createElement('span'); tally.className = 'hi-count'; hint.appendChild(tally); }
+        tally.innerHTML = ' (<b>' + n.toLocaleString('en-US') + '</b> ' + (n === 1 ? 'hello' : 'hellos') + ' so far)';
+      };
+      var ask = function (path) {
+        if (!window.fetch) return;
+        fetch(HI_API + path + HI_KEY)
+          .then(function (r) { return r.status === 404 ? { value: 0 } : r.json(); })
+          .then(function (d) { if (count === null || d.value > count) showCount(d.value); })
+          .catch(function () {});
+      };
+      ask('/get/');
       obi.addEventListener('click', function () {
         table.classList.remove('said');
         void table.offsetWidth;            // restart the animation
         table.classList.add('said');
+        if (count !== null) showCount(count + 1);   // show it at once; the reply corrects it if others clicked meanwhile
+        ask('/hit/');
       });
     }
 

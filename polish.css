@@ -173,6 +173,9 @@ body > table:first-of-type { margin-bottom: 18px; }
 .said #td-sec-title h2 { animation: pop .5s var(--ease); }
 @keyframes pop { 35% { transform: scale(1.12) rotate(-2deg); } }
 #td-sec-title h2 ~ i { display: block; margin: -24px 0 -3px 14px; line-height: 1.15; color: var(--muted); }   /* in the room the lifted bubble leaves; its letters stand on the picture's lower edge */
+.hi-count { white-space: nowrap; }                                   /* tally of all clicks, added by polish.js */
+.hi-count b { display: inline-block; color: var(--accent); font-variant-numeric: tabular-nums; }
+.said .hi-count b { animation: pop .5s var(--ease); }
 
 /* ---------- Section headings ---------- */
 h2 { position: relative; margin: .2em 0 .55em; font-size: 1.6rem; font-weight: 700; line-height: 1.25; letter-spacing: -.01em; }
